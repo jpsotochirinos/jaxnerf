@@ -1,3 +1,29 @@
+# Neural Rendering in the Cloud with TPU (JaxNeRF Extension)
+
+> **IEEE INTERCON 2023 Publication & ICMECE 2022 Oral Presentation**  
+> Paper: [Neural Rendering in the Cloud with Tensor Processing Unit (IEEE Xplore)](https://ieeexplore.ieee.org/document/10326073) · Demo: [YouTube](https://www.youtube.com/watch?v=YLoxkSeH-Io) · Author: [Jean Soto](https://jeansoto.me)
+
+This repository extends Google Research's [JaxNeRF](https://github.com/google-research/google-research/tree/master/jaxnerf) implementation with cloud orchestration, telemetry, and containerization to benchmark distributed Neural Radiance Fields (NeRF) training across three Google Cloud Platform (GCP) topologies:
+
+1. **Cloud TPU VM**
+2. **Cloud TPU Node**
+3. **Google Kubernetes Engine (GKE) with Cloud TPU**
+
+### Added Components
+
+| Path | Description |
+| :--- | :--- |
+| `app.py` | Flask API to create, launch, and track NeRF training, evaluation, and rendering jobs. |
+| `db/db.py`, `db/init.py` | SQLAlchemy models (`Model`, `Train`, `Eval`, `Render`, `Tpu`, `Performance`, `Profile`) for experiment tracking. |
+| `performance.py` | Process-level CPU and memory telemetry monitor (`psutil`) for active TPU jobs (`v3-8`). |
+| `nd/` | Custom dataset handling and model storage utilities. |
+| `Dockerfile`, `build.yaml` | Container image definition and Google Cloud Build pipeline. |
+| `cluster-gke.yaml` | Kubernetes `Deployment` manifest for running JaxNeRF pods on GKE with Cloud TPU endpoints. |
+
+---
+
+## Upstream Documentation (Google Research JaxNeRF)
+
 # JaxNeRF
 
 This is a [JAX](https://github.com/google/jax) implementation of
